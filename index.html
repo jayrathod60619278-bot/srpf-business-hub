@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRPF Business Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6f1;color:#26352a}
+header{background:#183d2b;color:white;padding:22px}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;color:#d5e6d7;font-size:13px}
+main{padding:18px;max-width:950px;margin:auto}
+.tag{color:#66806b;font-size:12px;font-weight:bold;margin-bottom:16px}
+h2{font-size:20px;margin:10px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;border-radius:13px;padding:17px;box-shadow:0 2px 9px #0000000b}
+.card small{color:#738076}
+.card strong{display:block;font-size:25px;margin-top:10px;color:#204b32}
+.panel{background:white;padding:17px;border-radius:13px;margin-top:17px;overflow:auto}
+.panel h3{margin:0 0 15px;font-size:17px}
+table{width:100%;border-collapse:collapse;min-width:400px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #edf0eb;font-size:13px}
+th{color:#728075}
+button{background:#24583a;color:white;border:0;border-radius:8px;padding:12px 16px;font-weight:bold}
+input,select{width:100%;padding:12px;border:1px solid #d5ddd4;border-radius:8px;margin:7px 0 14px;background:white}
+nav{display:flex;gap:8px;overflow:auto;padding:14px 0}
+nav button{white-space:nowrap;background:#e4eae2;color:#31533a}
+nav button.active{background:#24583a;color:white}
+.section{display:none}
+.section.active{display:block}
+.note{font-size:12px;color:#7a837b;line-height:1.5}
+@media(min-width:650px){.cards{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>🌿 SRPF Business Hub</h1>
+<p>Shri Ram Prakruthi Farm · Business Dashboard</p>
+</header>
+<main>
+<div class="tag">BUSINESS MANAGEMENT · DEMO VERSION</div>
+<nav>
+<button class="active" onclick="show('dashboard',this)">Dashboard</button>
+<button onclick="show('products',this)">Products</button>
+<button onclick="show('sales',this)">Sales</button>
+<button onclick="show('orders',this)">Orders</button>
+<button onclick="show('reviews',this)">Reviews</button>
+</nav>
+
+<section id="dashboard" class="section active">
+<h2>Business Overview</h2>
+<div class="cards">
+<div class="card"><small>Total Stock</small><strong id="stock">250 kg</strong></div>
+<div class="card"><small>Sales Today</small><strong id="today">₹2,400</strong></div>
+<div class="card"><small>Total Orders</small><strong>18</strong></div>
+<div class="card"><small>Products</small><strong>3</strong></div>
+</div>
+<div class="panel">
+<h3>Recent Sales</h3>
+<table>
+<tr><th>Product</th><th>Quantity</th><th>Amount</th></tr>
+<tr><td>Organic Jaggery</td><td>5 kg</td><td>₹600</td></tr>
+<tr><td>Organic Jaggery</td><td>2 kg</td><td>₹240</td></tr>
+<tr><td>Organic Jaggery</td><td>10 kg</td><td>₹1,200</td></tr>
+</table>
+</div>
+</section>
+
+<section id="products" class="section">
+<h2>Our Products</h2>
+<div class="panel">
+<h3>Jaggery Varieties</h3>
+<table>
+<tr><th>Product</th><th>Pack</th><th>Price</th></tr>
+<tr><td>Organic Jaggery</td><td>1 kg</td><td>₹120</td></tr>
+<tr><td>Organic Jaggery</td><td>2 kg</td><td>₹240</td></tr>
+<tr><td>Organic Jaggery</td><td>4 kg</td><td>₹480</td></tr>
+</table>
+</div>
+</section>
+
+<section id="sales" class="section">
+<h2>Record a Sale</h2>
+<div class="panel">
+<h3>New Sale Entry</h3>
+<label>Quantity sold (kg)</label>
+<input id="qty" type="number" min="1" placeholder="Enter quantity">
+<label>Sale type</label>
+<select id="type"><option>Offline</option><option>Online</option></select>
+<button onclick="addSale()">Save Demo Sale</button>
+<p class="note">Demo only. This entry is not saved to a database.</p>
+</div>
+</section>
+
+<section id="orders" class="section">
+<h2>Orders</h2>
+<div class="panel">
+<p>No live customer orders yet.</p>
+<p class="note">Customer order management will be connected in a later version.</p>
+</div>
+</section>
+
+<section id="reviews" class="section">
+<h2>Customer Reviews</h2>
+<div class="panel">
+<p>No customer reviews connected yet.</p>
+<p class="note">We will add customer feedback and review QR codes later.</p>
+</div>
+</section>
+
+<p class="note">Prototype only · Sample figures are not actual business records.</p>
+</main>
+<script>
+function show(id,btn){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+btn.classList.add('active');
+}
+let stock=250;
+let today=2400;
+function addSale(){
+let q=Number(document.getElementById('qty').value);
+if(!q||q<=0){alert('Enter a valid quantity');return;}
+if(q>stock){alert('Not enough demo stock');return;}
+stock-=q;
+today+=q*120;
+document.getElementById('stock').textContent=stock+' kg';
+document.getElementById('today').textContent='₹'+today.toLocaleString('en-IN');
+document.getElementById('qty').value='';
+alert('Demo sale added successfully');
+}
+</script>
+</body>
+</html>
